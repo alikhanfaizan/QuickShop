@@ -1,4 +1,5 @@
 import React, { createContext, useState, useEffect } from "react";
+import { toast } from "react-toastify"; // ✅ Import toast
 
 const WishlistContext = createContext();
 
@@ -16,8 +17,10 @@ export const WishlistProvider = ({ children }) => {
     setWishlist((prev) => {
       const exists = prev.find((item) => item.id === product.id);
       if (exists) {
+        toast.warn(`${product.name} removed from wishlist`);
         return prev.filter((item) => item.id !== product.id);
       } else {
+        toast.success(`${product.name} added to wishlist`);
         return [...prev, product];
       }
     });

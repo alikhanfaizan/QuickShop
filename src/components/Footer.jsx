@@ -1,5 +1,6 @@
 import { FaFacebookF, FaTwitter, FaInstagram, FaLinkedinIn } from "react-icons/fa";
 import qr from "../assets/Qr Code.png"
+import appstore from "../assets/appstore.png"
 const Footer = () => {
   return (
     <footer className="bg-black text-white px-6 md:px-16 py-15">
@@ -75,7 +76,7 @@ const Footer = () => {
                 className="h-8"
               />
               <img
-                src="https://upload.wikimedia.org/wikipedia/commons/9/96/Download_on_the_App_Store_Badge.svg"
+                src={appstore}
                 alt="App Store"
                 className="h-8"
               />

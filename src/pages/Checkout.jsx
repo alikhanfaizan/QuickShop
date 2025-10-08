@@ -1,6 +1,9 @@
 import React, { useState } from "react";
 import { useCart } from "../context/UseCart";
 import { useNavigate } from "react-router-dom";
+import aa from "../assets/image 30.png"
+import aaa from "../assets/image 32.png"
+import aaaa from "../assets/image 33.png"
 
 const Checkout = () => {
   const { cart, totalAmount, clearCart } = useCart();
@@ -188,10 +191,10 @@ const Checkout = () => {
 
         {/* Payment Icons */}
         <div className="mt-4 flex items-center gap-3">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/1/1f/BKash_Logo.svg" alt="bKash" className="h-5" />
-          <img src="https://upload.wikimedia.org/wikipedia/commons/5/5a/Visa_Inc._logo.svg" alt="Visa" className="h-5" />
+          <img src={aa} alt="bKash" className="h-5" />
+          <img src={aaa} alt="Visa" className="h-5" />
           <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Mastercard-logo.png" alt="MasterCard" className="h-5" />
-          <img src="https://upload.wikimedia.org/wikipedia/commons/3/39/Nagad_Logo.png" alt="Nagad" className="h-5" />
+          <img src={aaaa} alt="Nagad" className="h-5" />
         </div>
 
         {/* Place Order Button */}

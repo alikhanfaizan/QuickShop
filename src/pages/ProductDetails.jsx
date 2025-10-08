@@ -1,7 +1,8 @@
 import React, { useState } from "react";
-import { Link, useLocation, useParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { FaStar, FaHeart } from "react-icons/fa";
 import ProductsGrid from "../components/Products";
+import { useCart } from "../context/UseCart";
 
 const ProductDetails = () => {
   const { id } = useParams();
@@ -12,6 +13,8 @@ const ProductDetails = () => {
   const [selectedColor, setSelectedColor] = useState("blue");
   const [selectedSize, setSelectedSize] = useState(null);
   const [quantity, setQuantity] = useState(1);
+  const { addToCart } = useCart();
+  const navigate = useNavigate();
 
   if (!product) {
     return (
@@ -27,9 +30,14 @@ const ProductDetails = () => {
     <div className="container mx-auto py-10 px-4">
       {/* Breadcrumb */}
       <div className="flex items-center gap-2 text-sm text-gray-500 mb-8">
-        <Link to="/" className="hover:underline text-gray-400">Home</Link>
+        <Link to="/" className="hover:underline text-gray-400">
+          Home
+        </Link>
         <span>/</span>
-        <Link to={`/category/${product.category || "default"}`} className="hover:underline text-gray-400">
+        <Link
+          to={`/category/${product.category || "default"}`}
+          className="hover:underline text-gray-400"
+        >
           {product.category || "Category"}
         </Link>
         <span>/</span>
@@ -75,23 +83,32 @@ const ProductDetails = () => {
               {Array.from({ length: 5 }).map((_, i) => (
                 <FaStar
                   key={i}
-                  className={i < Math.round(product.rating) ? "text-yellow-500" : "text-gray-300"}
+                  className={
+                    i < Math.round(product.rating)
+                      ? "text-yellow-500"
+                      : "text-gray-300"
+                  }
                 />
               ))}
             </div>
             <p className="text-gray-600 text-sm">({product.reviews})</p>
-            <span className="text-green-600 text-sm font-medium">| In stock</span>
+            <span className="text-green-600 text-sm font-medium">
+              | In stock
+            </span>
           </div>
 
           {/* Price */}
           <div className="flex items-center gap-3 mb-4">
-            <p className="text-2xl font-bold text-[#F54A00]">${product.price}</p>
+            <p className="text-2xl font-bold text-[#F54A00]">
+              ${product.price}
+            </p>
             <p className="text-gray-400 line-through">${product.oldPrice}</p>
           </div>
 
           {/* Description */}
           <p className="text-gray-600 mb-6">
-            Comfortable everyday sneakers with breathable fabric and durable sole.
+            Comfortable everyday sneakers with breathable fabric and durable
+            sole.
           </p>
 
           <hr className="mb-6" />
@@ -103,14 +120,18 @@ const ProductDetails = () => {
               <button
                 onClick={() => setSelectedColor("blue")}
                 className={`w-8 h-8 rounded-full border-2 ${
-                  selectedColor === "blue" ? "border-[#F54A00]" : "border-gray-200"
+                  selectedColor === "blue"
+                    ? "border-[#F54A00]"
+                    : "border-gray-200"
                 }`}
                 style={{ backgroundColor: "skyblue" }}
               ></button>
               <button
                 onClick={() => setSelectedColor("red")}
                 className={`w-8 h-8 rounded-full border-2 ${
-                  selectedColor === "red" ? "border-[#F54A00]" : "border-gray-200"
+                  selectedColor === "red"
+                    ? "border-[#F54A00]"
+                    : "border-gray-200"
                 }`}
                 style={{ backgroundColor: "lightcoral" }}
               ></button>
@@ -154,8 +175,13 @@ const ProductDetails = () => {
                 +
               </button>
             </div>
-
-            <button className="flex-1 py-3 bg-[#F54A00] text-white font-semibold rounded-md hover:bg-[#d83d00] transition">
+            <button
+              onClick={() => {
+                addToCart({ ...product, quantity }); // Add product with selected quantity
+                navigate("/cart"); // Navigate to cart
+              }}
+              className="flex-1 py-3 bg-[#F54A00] text-white font-semibold rounded-md hover:bg-[#d83d00] transition"
+            >
               Buy Now
             </button>
 
@@ -181,14 +207,15 @@ const ProductDetails = () => {
               <div>
                 <p className="font-medium">Return Delivery</p>
                 <p className="text-gray-500 text-sm">
-                  Free 30 Days Delivery Returns. <span className="underline cursor-pointer">Details</span>
+                  Free 30 Days Delivery Returns.{" "}
+                  <span className="underline cursor-pointer">Details</span>
                 </p>
               </div>
             </div>
           </div>
         </div>
       </div>
-      <ProductsGrid/>
+      <ProductsGrid />
     </div>
   );
 };

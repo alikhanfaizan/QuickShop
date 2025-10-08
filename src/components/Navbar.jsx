@@ -1,9 +1,21 @@
+import { useContext } from "react";
 import { Link, NavLink } from "react-router-dom";
-import { FaHeart, FaShoppingCart, FaUser, FaHome, FaSearch } from "react-icons/fa";
+import {
+  FaHeart,
+  FaShoppingCart,
+  FaUser,
+  FaHome,
+  FaSearch,
+} from "react-icons/fa";
+import CartContext from "../context/CartContext";
+import WishlistContext from "../context/WishListContext"; // Make sure this is the correct path
 
 const Navbar = () => {
+  const { cart } = useContext(CartContext);
+  const { wishlist } = useContext(WishlistContext);
+
   return (
-    <nav className="bg-white shadow-md px-6 py-8 flex items-center justify-between sticky top-0 z-50">
+    <nav className="bg-white shadow-md px-6 py-6 flex items-center justify-between sticky top-0 z-50">
       {/* Left: Logo */}
       <Link to="/" className="text-4xl font-bold text-[#F54A00]">
         QuickShop
@@ -28,59 +40,63 @@ const Navbar = () => {
 
       {/* Right: Icons */}
       <div className="flex items-center space-x-3">
-         {/* Home */}
-      <NavLink
-        to="/"
-        className={({ isActive }) =>
-          `w-12 h-12 flex items-center justify-center rounded-full border border-gray-300 hover:bg-gray-100 ${
-            isActive ? "text-[#F54A00]" : "text-gray-700"
-          }`
-        }
-      >
-        <FaHome size={25} />
-      </NavLink>
+        {/* Home */}
+        <NavLink
+          to="/"
+          className={({ isActive }) =>
+            `w-12 h-12 flex items-center justify-center rounded-full border border-gray-300 hover:bg-gray-100 ${
+              isActive ? "text-[#F54A00]" : "text-gray-700"
+            }`
+          }
+        >
+          <FaHome size={25} />
+        </NavLink>
 
-      {/* Wishlist */}
-      <NavLink
-        to="/wishlist"
-        className={({ isActive }) =>
-          `w-12 h-12 flex items-center justify-center rounded-full border border-gray-300 hover:bg-gray-100 relative ${
-            isActive ? "text-[#F54A00]" : "text-gray-700"
-          }`
-        }
-      >
-        <FaHeart size={22} />
-        <span className="absolute -top-1 -right-1 bg-[#F54A00] text-white text-[10px] px-1 rounded-full">
-          2
-        </span>
-      </NavLink>
+        {/* Wishlist */}
+        <NavLink
+          to="/wishlist"
+          className={({ isActive }) =>
+            `w-12 h-12 flex items-center justify-center rounded-full border border-gray-300 hover:bg-gray-100 relative ${
+              isActive ? "text-[#F54A00]" : "text-gray-700"
+            }`
+          }
+        >
+          <FaHeart size={22} />
+          {wishlist.length > 0 && (
+            <span className="absolute -top-1 -right-1 bg-[#F54A00] text-white text-[10px] px-1 rounded-full">
+              {wishlist.length}
+            </span>
+          )}
+        </NavLink>
 
-      {/* Cart */}
-      <NavLink
-        to="/cart"
-        className={({ isActive }) =>
-          `w-12 h-12 flex items-center justify-center rounded-full border border-gray-300 hover:bg-gray-100 relative ${
-            isActive ? "text-[#F54A00]" : "text-gray-700"
-          }`
-        }
-      >
-        <FaShoppingCart size={22} />
-        <span className="absolute -top-1 -right-1 bg-[#F54A00] text-white text-[10px] px-1 rounded-full">
-          3
-        </span>
-      </NavLink>
+        {/* Cart */}
+        <NavLink
+          to="/cart"
+          className={({ isActive }) =>
+            `w-12 h-12 flex items-center justify-center rounded-full border border-gray-300 hover:bg-gray-100 relative ${
+              isActive ? "text-[#F54A00]" : "text-gray-700"
+            }`
+          }
+        >
+          <FaShoppingCart size={22} />
+          {cart.length > 0 && (
+            <span className="absolute -top-1 -right-1 bg-[#F54A00] text-white text-[10px] px-1 rounded-full">
+              {cart.length}
+            </span>
+          )}
+        </NavLink>
 
-      {/* Account */}
-      <NavLink
-        to="/account"
-        className={({ isActive }) =>
-          `w-12 h-12 flex items-center justify-center rounded-full border border-gray-300 hover:bg-gray-100 ${
-            isActive ? "text-[#F54A00]" : "text-gray-700"
-          }`
-        }
-      >
-        <FaUser size={22} />
-      </NavLink>
+        {/* Account */}
+        <NavLink
+          to="/account"
+          className={({ isActive }) =>
+            `w-12 h-12 flex items-center justify-center rounded-full border border-gray-300 hover:bg-gray-100 ${
+              isActive ? "text-[#F54A00]" : "text-gray-700"
+            }`
+          }
+        >
+          <FaUser size={22} />
+        </NavLink>
       </div>
     </nav>
   );

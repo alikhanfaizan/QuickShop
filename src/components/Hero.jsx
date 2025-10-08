@@ -37,19 +37,20 @@ const Hero = () => {
       {/* ✅ Text Content */}
       <div className="px-4 md:px-8 relative z-10">
         <div className="flex flex-col md:flex-row items-center">
-          <div className="w-full md:w-2/3 md:pr-8">
-            <h1 className="text-3xl md:text-4xl font-bold font-inter tracking-tight mb-6">
+          <div className="w-full md:w-2/3 md:pr-8 py-6">
+            <h1 className="text-4xl md:text-5xl font-bold font-inter tracking-tight py-6 mb-6">
               Discover the{" "}
-              <span className="font-bold font-inter md:text-6xl text-[#FFAD33]">
-                Best Deals
+              <span className="font-bold font-inter md:text-5xl text-[#FFAD33] py-6">
+                Best Deals<br />
               </span>{" "}
-              on Trendy Products
+               on Trendy Products
             </h1>
-
-            <p className="text-base font-inter font-light max-w-lg">
-              QuickShop is your one-stop shop for top-quality items at unbeatable prices.
-              Explore our latest arrivals and exclusive offers today!
+            <p className="text-base font-inter font-light">
+              QuickShop is your one-stop shop for top-quality items at
+              unbeatable prices. Explore our latest arrivals and exclusive
+              offers today!
             </p>
+
             <div className="mt-8 flex items-center">
               <button
                 onClick={handleShopNow}

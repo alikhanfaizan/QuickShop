@@ -1,4 +1,5 @@
 import React, { createContext, useState, useEffect } from "react";
+import { toast } from "react-toastify";
 
 const CartContext = createContext();
 
@@ -8,34 +9,34 @@ export const CartProvider = ({ children }) => {
     return saved ? JSON.parse(saved) : [];
   });
 
-  // Persist cart in localStorage
   useEffect(() => {
     localStorage.setItem("cart", JSON.stringify(cart));
   }, [cart]);
 
-  // Add item to cart
   const addToCart = (product) => {
     setCart((prevCart) => {
       const existing = prevCart.find((item) => item.id === product.id);
       if (existing) {
-        // Increase quantity if already exists
+        toast.info("Added to Cart");
         return prevCart.map((item) =>
           item.id === product.id
             ? { ...item, quantity: item.quantity + 1 }
             : item
         );
       }
-      // Add new product
+      toast.success("Added to cart");
       return [...prevCart, { ...product, quantity: 1 }];
     });
   };
 
-  // Remove from cart
   const removeFromCart = (id) => {
-    setCart((prev) => prev.filter((item) => item.id !== id));
+    setCart((prev) => {
+      const item = prev.find((i) => i.id === id);
+      if (item) toast.warn(`${item.name} removed from cart`);
+      return prev.filter((item) => item.id !== id);
+    });
   };
 
-  // Update quantity
   const updateQuantity = (id, amount) => {
     setCart((prev) =>
       prev.map((item) =>
@@ -46,8 +47,10 @@ export const CartProvider = ({ children }) => {
     );
   };
 
-  // Clear cart
-  const clearCart = () => setCart([]);
+  const clearCart = () => {
+    toast.error("Cart cleared");
+    setCart([]);
+  };
 
   const totalAmount = cart.reduce(
     (sum, item) => sum + item.price * item.quantity,
@@ -69,5 +72,5 @@ export const CartProvider = ({ children }) => {
     </CartContext.Provider>
   );
 };
-export default CartContext
 
+export default CartContext;
