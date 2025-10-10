@@ -35,7 +35,7 @@ const WishlistPage = () => {
       {wishlist.length === 0 ? (
         <p className="text-gray-600">Your wishlist is empty.</p>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
           {wishlist.map((product) => {
             const inWishlist = isInWishlist(product.id);
 
@@ -47,7 +47,7 @@ const WishlistPage = () => {
                 {/* Product Image Section */}
                 <div className="relative bg-gray-50 p-10 h-100 flex items-center justify-center group">
                   {/* Discount Badge */}
-                  <span className="absolute top-4 left-4 bg-red-500 text-white text-sm font-semibold px-3 py-1 rounded">
+                  <span className="absolute top-4 left-4 bg-red-500 text-white font-semibold px-3 py-1 rounded text-sm sm:text-base">
                     {product.discount}
                   </span>
 
@@ -55,6 +55,9 @@ const WishlistPage = () => {
                   <div className="absolute top-4 right-4 flex flex-col gap-3">
                     <button
                       onClick={() => toggleWishlist(product)}
+                      aria-label={
+                        inWishlist ? "Remove from wishlist" : "Add to wishlist"
+                      }
                       className={`w-9 h-9 flex items-center justify-center rounded-full bg-white shadow hover:bg-gray-100 ${
                         inWishlist ? "text-red-500" : "text-gray-400"
                       }`}
@@ -63,6 +66,7 @@ const WishlistPage = () => {
                     </button>
                     <button
                       onClick={() => handleViewDetails(product)}
+                      aria-label="View product details"
                       className="w-9 h-9 flex items-center justify-center rounded-full bg-white shadow hover:bg-gray-100"
                     >
                       <FaEye className="text-gray-600" />
@@ -72,8 +76,8 @@ const WishlistPage = () => {
                   {/* Product Image */}
                   <img
                     src={product.image}
-                    alt={product.name}
-                    className="max-h-44 object-contain"
+                    alt={`Image of ${product.name}`}
+                    className="max-h-36 sm:max-h-44 object-contain"
                   />
 
                   {/* Add to Cart Button */}
@@ -85,7 +89,7 @@ const WishlistPage = () => {
                         addToCart({ ...product, quantity: 1 });
                       }
                     }}
-                    className={`absolute bottom-0 left-0 w-full py-3 text-white text-sm font-medium opacity-0 group-hover:opacity-100 translate-y-3 group-hover:translate-y-0 transition-all rounded-b-md duration-300 ${
+                    className={`absolute bottom-0 left-0 w-full py-3 text-white text-sm font-medium opacity-0 group-hover:opacity-100 focus:opacity-100 translate-y-3 group-hover:translate-y-0 focus:translate-y-0 transition-all rounded-b-md duration-300 ${
                       addedToCart.includes(product.id)
                         ? "bg-green-600 hover:bg-green-700"
                         : "bg-black"
